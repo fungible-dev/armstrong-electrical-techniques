@@ -476,7 +476,14 @@ textarea:focus-visible {
   color: var(--white);
 }
 .footer-brand span { color: var(--steel); }
-.site-footer a { color: var(--steel); text-decoration: none; }
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 2px;
+  color: var(--steel);
+  text-decoration: none;
+}
 .footer-fine { font-size: 0.85rem; color: #7c8a99; }
 
 /* ---------- Sticky mobile call bar ---------- */
