@@ -1,0 +1,521 @@
+/* Armstrong Electrical Techniques (Pty) Ltd — Long St, Cape Town CBD
+   Palette: navy/charcoal + a single muted steel-blue accent. Corporate, minimal color.
+   Spacing scale: multiples of 4px (0.25rem). */
+
+:root {
+  --navy:        #0f151d;
+  --navy-2:      #161e28;
+  --charcoal:    #1a222c;
+  --line:        #d9dfe6;
+  --line-dark:   #2a3541;
+  --steel:       #7fa8cc;      /* accent on dark backgrounds */
+  --steel-link:  #3d6f96;      /* AA-compliant (4.95:1) accent for light backgrounds */
+  --whatsapp:    #25d366;
+  --white:       #ffffff;
+  --paper:       #f4f6f8;
+  --ink:         #151b22;
+  --muted:       #9aa7b4;      /* on dark backgrounds */
+  --muted-dark:  #5a6673;      /* on light backgrounds, 5.41:1 on paper */
+
+  --radius:      8px;
+  --radius-lg:   14px;
+  --wrap:        1100px;
+
+  --shadow-sm:   0 2px 10px rgba(15, 21, 29, 0.08);
+
+  --font-head: "Libre Franklin", "Helvetica Neue", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 64px; /* room for sticky mobile call bar */
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  margin: 0;
+}
+
+a { color: inherit; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--steel);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--steel);
+  color: var(--navy);
+}
+.btn-primary:hover { background: #93b6d6; }
+
+.btn-whatsapp {
+  background: var(--whatsapp);
+  color: #04331a;
+}
+.btn-whatsapp:hover { background: #33dc73; }
+
+.btn-lg { min-height: 60px; font-size: 1.15rem; padding-inline: 32px; }
+.btn-block { width: 100%; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--navy);
+  border-bottom: 1px solid var(--line-dark);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--white);
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.brand-mark { color: var(--steel); font-size: 1.3rem; }
+.brand-suffix { font-weight: 400; color: var(--muted); }
+
+.header-phone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-decoration: none;
+  line-height: 1.2;
+  min-height: 44px;
+  padding: 4px 4px 4px 12px;
+}
+.header-phone-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.header-phone-number {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(180deg, var(--navy), var(--navy-2));
+  color: var(--white);
+  border-bottom: 1px solid var(--line-dark);
+}
+.hero-inner { padding-block: 56px 64px; max-width: 760px; }
+.hero-eyebrow {
+  margin: 0 0 14px;
+  color: var(--steel);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  color: var(--white);
+  font-weight: 700;
+}
+.hero-sub {
+  margin: 20px 0 28px;
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--white);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* ---------- Section scaffolding ---------- */
+.section-eyebrow {
+  margin: 0 0 8px;
+  color: var(--steel-link);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.section-title {
+  font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+  color: var(--navy);
+  font-weight: 700;
+}
+.section-lead {
+  margin: 12px 0 0;
+  color: var(--muted-dark);
+  font-size: 1.05rem;
+  max-width: 62ch;
+}
+
+/* ---------- About ---------- */
+.about { padding-block: 64px; }
+.about-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.about-stats {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-stats li {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.about-stat-value {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.about-stat-label {
+  color: var(--muted-dark);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+/* ---------- Services ---------- */
+.services { background: var(--paper); padding-block: 64px; }
+.service-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 32px;
+}
+.service-column {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.service-column--feature {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.service-column--feature .service-column-title { color: var(--white); }
+.service-column--feature .service-list li {
+  color: var(--muted);
+  border-top-color: var(--line-dark);
+}
+.service-column--feature .service-list li::before { color: var(--steel); }
+.service-column-title {
+  font-size: 1.3rem;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.service-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-list li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  color: var(--muted-dark);
+  border-top: 1px solid var(--line);
+}
+.service-list li:first-child { border-top: 0; }
+.service-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--steel-link);
+}
+.service-tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 4px 12px;
+  background: var(--navy);
+  color: var(--steel);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- COC band ---------- */
+.coc {
+  background: var(--navy);
+  color: var(--white);
+}
+.coc-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 40px;
+}
+.coc-text { max-width: 62ch; }
+.coc h2 {
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  color: var(--white);
+}
+.coc p { margin: 10px 0 0; color: var(--muted); }
+.coc .btn-primary { flex-shrink: 0; }
+
+/* ---------- Portfolio ---------- */
+.portfolio { padding-block: 64px; }
+.portfolio-placeholder {
+  margin-top: 28px;
+  padding: 48px 24px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: var(--muted-dark);
+}
+.portfolio-placeholder-icon {
+  display: block;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  opacity: 0.6;
+}
+.portfolio-placeholder p { margin: 0; font-weight: 500; }
+
+/* ---------- Contact ---------- */
+.contact { background: var(--paper); padding-block: 64px 0; }
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  margin-top: 20px;
+  min-height: 64px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.contact-line:hover { border-color: var(--steel); box-shadow: var(--shadow-sm); }
+.contact-icon { font-size: 1.5rem; }
+.contact-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-dark);
+}
+.contact-value {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.contact-line--whatsapp .contact-value { color: #128c3e; }
+.contact-address {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted-dark);
+  margin: 16px 0 0;
+  font-weight: 500;
+}
+
+/* Form */
+.contact-form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.contact-form h3 {
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--white);
+}
+.field input:focus,
+.field textarea:focus {
+  outline: 3px solid rgba(127, 168, 204, 0.4);
+  border-color: var(--steel);
+}
+.field textarea { resize: vertical; }
+.form-status {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: rgba(37, 211, 102, 0.12);
+  color: #0f6b34;
+  font-weight: 500;
+}
+
+/* Map */
+.map-wrap { margin-top: 48px; line-height: 0; }
+.map-wrap iframe {
+  width: 100%;
+  height: 340px;
+  border: 0;
+  display: block;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: var(--muted);
+  padding-block: 32px;
+  text-align: center;
+}
+.footer-inner p { margin: 4px 0; }
+.footer-brand {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.footer-brand span { color: var(--steel); }
+.site-footer a { color: var(--steel); text-decoration: none; }
+.footer-fine { font-size: 0.85rem; color: #7c8a99; }
+
+/* ---------- Sticky mobile call bar ---------- */
+.sticky-call {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  background: var(--steel);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  box-shadow: 0 -4px 16px rgba(15, 21, 29, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 861px) {
+  .sticky-call { display: none; }
+  body { padding-bottom: 0; }
+}
+
+@media (max-width: 860px) {
+  .about-inner,
+  .contact-inner { grid-template-columns: 1fr; }
+  .service-columns { grid-template-columns: 1fr; }
+  .header-phone-label { display: none; }
+}
+
+@media (max-width: 560px) {
+  .hero-inner { padding-block: 40px 48px; }
+  .hero-cta .btn { width: 100%; }
+  .coc-inner .btn-primary { width: 100%; }
+  .brand-name { font-size: 1.1rem; }
+  .header-phone-number { font-size: 1.1rem; }
+}
